@@ -81,26 +81,22 @@ Ana tablolar:
 ## 📸 Ekran Görüntüleri
 
 ### 🔑 Giriş & Kayıt Ekranı
-<img width="1919" height="1141" alt="Ekran görüntüsü 2026-05-31 143739" src="https://github.com/user-attachments/assets/82a8957f-7236-4976-90df-e717e6685a5d" />
-<img width="1919" height="1138" alt="Ekran görüntüsü 2026-05-31 143721" src="https://github.com/user-attachments/assets/afc1d193-9d83-45e5-bd1c-cb705dd7617a" />
+<p align="center"> <img src="https://github.com/user-attachments/assets/82a8957f-7236-4976-90df-e717e6685a5d" width="32%" /> <img src="https://github.com/user-attachments/assets/afc1d193-9d83-45e5-bd1c-cb705dd7617a" width="32%" /> </p>
 
 ---
 
 ### 🎨 Sanatçı Paneli
-<img width="1891" height="1030" alt="Ekran görüntüsü 2026-05-31 143953" src="https://github.com/user-attachments/assets/60dcfa68-e0fd-4fd4-a1c8-20a5308b087f" />
-<img width="1900" height="1033" alt="Ekran görüntüsü 2026-05-31 143911" src="https://github.com/user-attachments/assets/957dfe9d-1817-4bd0-8619-2630e2d5c4dd" />
+<p align="center"> <img src="https://github.com/user-attachments/assets/60dcfa68-e0fd-4fd4-a1c8-20a5308b087f" width="32%" /> <img src="https://github.com/user-attachments/assets/957dfe9d-1817-4bd0-8619-2630e2d5c4dd" width="32%" /> </p>
 
 ---
 
 ### 🛍️ Müşteri Paneli
-<img width="1901" height="1023" alt="Ekran görüntüsü 2026-05-31 143842" src="https://github.com/user-attachments/assets/9d538d34-2c9c-43c9-bb27-73dd09135bb9" />
-<img width="1904" height="1027" alt="Ekran görüntüsü 2026-05-31 143814" src="https://github.com/user-attachments/assets/ced3c8b8-97ce-4093-839a-e804e011a1b2" />
+<p align="center"> <img src="https://github.com/user-attachments/assets/9d538d34-2c9c-43c9-bb27-73dd09135bb9" width="32%" /> <img src="https://github.com/user-attachments/assets/ced3c8b8-97ce-4093-839a-e804e011a1b2" width="32%" /> </p>
 
 ---
 
 ### 📊 Admin Paneli
-<img width="1899" height="1026" alt="Ekran görüntüsü 2026-05-31 144110" src="https://github.com/user-attachments/assets/d8ba81ee-bdc0-4ef1-84b9-0a13e081a5f0" />
-<img width="1899" height="1031" alt="Ekran görüntüsü 2026-05-31 144040" src="https://github.com/user-attachments/assets/0f773527-e59c-47b5-8cd0-ff92fd1ec5c0" />
+<p align="center"> <img src="https://github.com/user-attachments/assets/d8ba81ee-bdc0-4ef1-84b9-0a13e081a5f0" width="32%" /> <img src="https://github.com/user-attachments/assets/0f773527-e59c-47b5-8cd0-ff92fd1ec5c0" width="32%" /> </p>
 
 ---
 
