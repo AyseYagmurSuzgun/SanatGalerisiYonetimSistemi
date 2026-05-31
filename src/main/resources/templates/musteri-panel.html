@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Müşteri Paneli</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .sergi-link { text-decoration: none; transition: color 0.2s; }
+        .sergi-link:hover { color: #0a58ca !important; text-decoration: underline; }
+    </style>
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-dark bg-primary px-4">
+    <span class="navbar-brand mb-0 h1">🛒 Sanat Galerisi - Müşteri Dünyası</span>
+    <div class="d-flex align-items-center">
+        <span class="text-white-50 me-3" th:text="'Hoş geldiniz, ' + ${session.aktifKullanici}">Müşteri Adı</span>
+        <a href="/cikis" class="btn btn-danger btn-sm">Güvenli Çıkış</a>
+    </div>
+</nav>
+
+<div class="container my-5">
+
+    <h3 class="mb-4 text-dark">🏛️ Yayındaki Aktif Sanat Sergileri</h3>
+
+    <div th:if="${#lists.isEmpty(sergiler)}" class="alert alert-warning text-center">
+        Şu anda galeride aktif bir sergi bulunmamaktadır.
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-6" th:each="sergi : ${sergiler}">
+            <div class="card h-100 shadow-sm border-primary">
+                <div class="card-header bg-primary text-white fw-bold">
+                    <a th:href="@{'/sergi-detay/' + ${sergi.id}}" class="text-white sergi-link fs-5">
+                        🏛️ <span th:text="${sergi.isim}">Sergi Adı</span> (Eserleri Görmek İçin Tıklayın)
+                    </a>
+                </div>
+                <div class="card-body bg-white py-3">
+                    <p class="text-muted small mb-0" th:text="'📅 Sergi Süresi: ' + ${sergi.baslangic_tarihi} + ' / ' + ${sergi.bitis_tarihi}">Tarih Aralığı</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="mb-4 text-dark">🎨 Satın Aldığınız Kişisel Eser Koleksiyonunuz</h3>
+    <div class="card shadow-sm p-4">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+            <tr>
+                <th>Görsel</th>
+                <th>Eser Adı</th>
+                <th>Ödenen Tutar</th>
+                <th>Kargo / Teslimat Durumu</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(alinanEserler)}">
+                <td colspan="4" class="text-center text-muted py-4">Henüz satın aldığınız bir eser bulunmuyor.</td>
+            </tr>
+            <tr th:each="eser : ${alinanEserler}">
+                <td><img th:src="${eser.resim_yolu != null ? eser.resim_yolu : ''}" width="50" height="50" class="rounded object-fit-cover shadow-sm" onerror="this.src='https://placehold.co/100x100?text=Resim+Yok'"></td>
+                <td class="fw-bold text-dark" th:text="${eser.isim != null ? eser.isim : eser.eser_isim}">Eser Adı</td>
+                <td class="text-success fw-bold" th:text="${#numbers.formatDecimal(eser.fiyat, 1, 'DEFAULT', 0, 'DEFAULT')} + ' TL'">0 TL</td>
+                <td><span class="badge bg-success px-3 py-2" th:text="${eser.durum}">Sipariş Tamamlandı</span></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

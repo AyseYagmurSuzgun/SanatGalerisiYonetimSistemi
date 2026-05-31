@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Yönetici Paneli (Dashboard)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-dark text-white">
+<nav class="navbar navbar-dark bg-black px-4 border-bottom border-secondary">
+    <span class="navbar-brand mb-0 h1">👑 Galeri Yönetici Dashboard Sistemi</span>
+    <a href="/cikis" class="btn btn-danger btn-sm">Güvenli Çıkış</a>
+</nav>
+
+<div class="container my-5">
+
+    <div class="row g-4 mb-5 text-dark">
+        <div class="col-md-3">
+            <div class="card bg-warning border-0 p-3 shadow-sm h-100">
+                <h6>Toplam Kayıtlı Sanatçı</h6>
+                <h2 class="fw-bold" th:text="${toplamSanatci}">0</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info border-0 p-3 shadow-sm h-100">
+                <h6>Toplam Kayıtlı Müşteri</h6>
+                <h2 class="fw-bold" th:text="${toplamMusteri}">0</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-primary text-white border-0 p-3 shadow-sm h-100">
+                <h6>Toplam Sergi / Eser Havuzu</h6>
+                <h2 class="fw-bold" th:text="${toplamSergi} + ' Sergi / ' + ${toplamEser} + ' Eser'">0</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white border-0 p-3 shadow-sm h-100">
+                <h6>Toplam Kasa Cirosu</h6>
+                <h2 class="fw-bold" th:text="${#numbers.formatDecimal(toplamCiro, 1, 'DEFAULT', 0, 'DEFAULT')} + ' TL'">0 TL</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-6 mx-auto">
+            <div class="card bg-secondary text-white p-4 shadow border-0">
+                <h5 class="text-center mb-3">📊 Galeri Veri Dağılım Grafiği</h5>
+                <canvas id="galeriGrafik" width="100" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card bg-secondary text-white p-4 shadow border-0">
+                <h4 class="mb-3 text-warning">👨‍🎨 Kayıtlı Sanatçılar</h4>
+                <table class="table table-dark table-striped align-middle">
+                    <thead><tr><th>ID</th><th>Ad Soyad</th><th>E-Posta</th></tr></thead>
+                    <tbody>
+                    <tr th:each="s : ${sanatcilar}">
+                        <td th:text="${s.sanatci_id}">1</td>
+                        <td class="fw-bold" th:text="${s.isim}">Sanatçı</td>
+                        <td th:text="${s.email}">mail</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card bg-secondary text-white p-4 shadow border-0">
+                <h4 class="mb-3 text-info">🛒 Kayıtlı Müşteriler</h4>
+                <table class="table table-dark table-striped align-middle">
+                    <thead><tr><th>ID</th><th>Ad Soyad</th><th>E-Posta</th></tr></thead>
+                    <tbody>
+                    <tr th:each="m : ${musteriler}">
+                        <td th:text="${m.musteri_id}">1</td>
+                        <td class="fw-bold" th:text="${m.isim}">Müşteri</td>
+                        <td th:text="${m.email}">mail</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-secondary text-white p-4 shadow border-0">
+                <h4 class="mb-3 text-warning">🤝 Gerçekleşen Satışlar ve Müşteri Eşleşmeleri</h4>
+                <table class="table table-dark table-hover align-middle">
+                    <thead class="table-warning text-dark">
+                    <tr>
+                        <th>Satın Alınan Eser</th>
+                        <th>Eser Değeri</th>
+                        <th>Satın Alan Müşteri</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(satislar)}">
+                        <td colspan="3" class="text-center text-white-50">Sistemde henüz gerçekleşen bir satış bulunmuyor.</td>
+                    </tr>
+                    <tr th:each="satis : ${satislar}">
+                        <td class="fw-bold text-warning" th:text="${satis.eser_adi}">Eser</td>
+                        <td class="text-success fw-bold" th:text="${#numbers.formatDecimal(satis.fiyat, 1, 'DEFAULT', 0, 'DEFAULT')} + ' TL'">0 TL</td>
+                        <td th:text="${satis.musteri_adi}">Müşteri Adı</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+<script th:inline="javascript">
+    const ctx = document.getElementById('galeriGrafik').getContext('2d');
+
+    // Veritabanı boyut sayılarını Thymeleaf üzerinden alıp grafik verilerine enjekte ediyoruz
+    const sanatciSayisi = [[${toplamSanatci}]];
+    const musteriSayisi = [[${toplamMusteri}]];
+    const eserSayisi = [[${toplamEser}]];
+    const sergiSayisi = [[${toplamSergi}]];
+
+    new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Sanatçılar', 'Müşteriler', 'Eserler', 'Sergiler'],
+            datasets: [{
+                data: [sanatciSayisi, musteriSayisi, eserSayisi, sergiSayisi],
+                backgroundColor: ['#ffc107', '#0dcaf0', '#0d6efd', '#198754'],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom', labels: { color: '#ffffff' } }
+            }
+        }
+    });
+</script>
+</body>
+</html>
