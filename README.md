@@ -74,7 +74,9 @@ Ana tablolar:
 - Siparis
 - Siparis_Detay
 
-<img width="1056" height="610" alt="uml" src="https://github.com/user-attachments/assets/fbaa797f-903a-46b2-b212-b3ec305c7a71" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/fbaa797f-903a-46b2-b212-b3ec305c7a71" width="60%" />
+</p>
 
 ---
 
